@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, My Love!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #183630 0%, #0b1620 65%, #05090f 100%);
+      font-family: 'Georgia', serif;
+      padding: 28px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling snow */
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -15px;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(108vh) rotate(360deg);
+      }
+    }
+
+    /* The Letter Card (contains the tree + message) */
+    .letter-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f9f1e2 100%);
+      color: #2c1e16;
+      border-radius: 22px;
+      padding: 30px 28px 34px;
+      text-align: center;
+      border: 3px solid #d4af37;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 6px rgba(212, 175, 55, 0.14);
+    }
+
+    .letter-header {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9e2a2b;
+      margin-bottom: 10px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-weight: 600;
+    }
+
+    /* Dark recessed frame inside the letter so the glowing tree pops */
+    .tree-frame {
+      background: radial-gradient(circle at 50% 42%, #1d3c34 0%, #0d1d24 72%, #081218 100%);
+      border-radius: 16px;
+      padding: 18px 10px 14px;
+      margin: 0 auto 22px;
+      border: 2px solid #d4af37;
+      box-shadow: inset 0 8px 26px rgba(0, 0, 0, 0.65);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tree-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
+    }
+
+    .star-glow {
+      transform-origin: 200px 44px;
+      animation: starPulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes starPulse {
+      from { transform: scale(0.95); opacity: 0.88; }
+      to   { transform: scale(1.08); opacity: 1; }
+    }
+
+    .bulb {
+      transition: fill 0.65s ease, filter 0.65s ease;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 18px;
+      width: 75%;
+      color: #c59b27;
+      font-size: 16px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+
+    /* Message text */
+    .message {
+      font-size: 17px;
+      line-height: 1.72;
+      color: #2c1e16;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .highlight {
+      display: block;
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: bold;
+      font-style: italic;
+      color: #9e2a2b;
+    }
+
+    @media (max-width: 480px) {
+      .letter-card {
+        padding: 22px 16px 26px;
+      }
+      .message {
+        font-size: 15.5px;
+      }
+      .highlight {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="snow"></div>
+
+  <div class="letter-card">
+    <div class="letter-header">Season's Greetings</div>
+
+    <div class="tree-frame">
+      <svg class="tree-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Realistic pine gradients -->
+          <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d5c37" />
+            <stop offset="55%" stop-color="#0f3d23" />
+            <stop offset="100%" stop-color="#072213" />
+          </linearGradient>
+
+          <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d7a47" />
+            <stop offset="60%" stop-color="#16542f" />
+            <stop offset="100%" stop-color="#0a2e19" />
+          </linearGradient>
+
+          <linearGradient id="pineLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3e9457" />
+            <stop offset="100%" stop-color="#1a5c34" />
+          </linearGradient>
+
+          <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#381d0e" />
+            <stop offset="40%" stop-color="#6b3b1e" />
+            <stop offset="75%" stop-color="#4e2a13" />
+            <stop offset="100%" stop-color="#2b150a" />
+          </linearGradient>
+
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4b0" />
+            <stop offset="50%" stop-color="#ffd700" />
+            <stop offset="100%" stop-color="#c98e00" />
+          </linearGradient>
+
+          <radialGradient id="redOrnament" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ff8a80" />
+            <stop offset="45%" stop-color="#d62828" />
+            <stop offset="100%" stop-color="#6e0e0e" />
+          </radialGradient>
+
+          <radialGradient id="goldOrnament" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff8cc" />
+            <stop offset="45%" stop-color="#e9b424" />
+            <stop offset="100%" stop-color="#8a5a00" />
+          </radialGradient>
+
+          <radialGradient id="silverOrnament" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="50%" stop-color="#cfd8dc" />
+            <stop offset="100%" stop-color="#607d8b" />
+          </radialGradient>
+
+          <filter id="starAura" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="lightGlow" x="-150%" y="-150%" width="400%" height="400%">
+            <feGaussianBlur stdDeviation="4.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Ground shadow -->
+        <ellipse cx="200" cy="466" rx="145" ry="18" fill="rgba(0,0,0,0.45)" />
+
+        <!-- Trunk -->
+        <path d="M174 410 L226 410 L236 468 L164 468 Z" fill="url(#trunkGrad)" />
+        <line x1="186" y1="418" x2="182" y2="462" stroke="#2d1609" stroke-width="2" opacity="0.6" />
+        <line x1="205" y1="416" x2="207" y2="464" stroke="#7d4a28" stroke-width="2" opacity="0.45" />
+        <line x1="220" y1="422" x2="225" y2="460" stroke="#2b150a" stroke-width="2" opacity="0.6" />
+
+        <!-- Layer 5 (Bottom wide boughs) -->
+        <path d="M200 280
+                 L158 318 L120 348 L80 374 L48 398
+                 L72 405 L60 422 L96 416 L112 430 L146 418
+                 L170 434 L200 420 L230 434 L254 418 L288 430
+                 L304 416 L340 422 L328 405 L352 398
+                 L320 374 L280 348 L242 318 Z"
+              fill="url(#pineDark)" />
+
+        <!-- Layer 4 -->
+        <path d="M200 218
+                 L162 256 L126 290 L88 320 L66 346
+                 L92 350 L82 368 L118 360 L138 374 L170 362
+                 L200 376 L230 362 L262 374 L282 360 L318 368
+                 L308 350 L334 346 L312 320 L274 290 L238 256 Z"
+              fill="url(#pineMid)" />
+
+        <!-- Layer 3 -->
+        <path d="M200 162
+                 L166 198 L134 232 L102 262 L88 286
+                 L116 290 L108 308 L142 300 L166 314 L200 302
+                 L234 314 L258 300 L292 308 L284 290 L312 286
+                 L298 262 L266 232 L234 198 Z"
+              fill="url(#pineDark)" />
+
+        <!-- Layer 2 -->
+        <path d="M200 112
+                 L170 148 L140 182 L118 212 L108 232
+                 L136 236 L130 250 L164 242 L184 254 L200 246
+                 L216 254 L236 242 L270 250 L264 236 L292 232
+                 L282 212 L260 182 L230 148 Z"
+              fill="url(#pineMid)" />
+
+        <!-- Layer 1 (Top crown) -->
+        <path d="M200 56
+                 L178 96 L154 134 L138 164
+                 L160 168 L158 182 L184 176 L200 188
+                 L216 176 L242 182 L240 168 L262 164
+                 L246 134 L222 96 Z"
+              fill="url(#pineLight)" />
+
+        <!-- Subtle pine needle highlight strokes for depth -->
+        <g stroke="#4ca866" stroke-width="2" stroke-linecap="round" opacity="0.28" fill="none">
+          <path d="M180 120 L166 150 M220 120 L234 150" />
+          <path d="M158 190 L134 224 M242 190 L266 224" />
+          <path d="M138 260 L108 294 M262 260 L292 294" />
+          <path d="M118 332 L82 366 M282 332 L318 366" />
+          <path d="M100 392 L76 410 M300 392 L324 410" />
+        </g>
+
+        <!-- Gold garlands -->
+        <g fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round" opacity="0.82">
+          <path d="M162 152 Q200 176 244 148" />
+          <path d="M132 216 Q200 250 272 212" />
+          <path d="M102 288 Q200 330 302 284" />
+          <path d="M74 366 Q200 416 328 362" />
+        </g>
+
+        <!-- Glossy Ornaments -->
+        <g id="ornaments">
+          <circle cx="176" cy="144" r="8" fill="url(#redOrnament)" />
+          <circle cx="222" cy="162" r="7.5" fill="url(#goldOrnament)" />
+
+          <circle cx="148" cy="212" r="9" fill="url(#goldOrnament)" />
+          <circle cx="204" cy="222" r="8.5" fill="url(#redOrnament)" />
+          <circle cx="256" cy="204" r="8" fill="url(#silverOrnament)" />
+
+          <circle cx="118" cy="284" r="9.5" fill="url(#redOrnament)" />
+          <circle cx="178" cy="296" r="8.5" fill="url(#silverOrnament)" />
+          <circle cx="238" cy="288" r="9" fill="url(#redOrnament)" />
+          <circle cx="286" cy="276" r="8.5" fill="url(#goldOrnament)" />
+
+          <circle cx="96" cy="370" r="10.5" fill="url(#goldOrnament)" />
+          <circle cx="152" cy="384" r="9.5" fill="url(#redOrnament)" />
+          <circle cx="212" cy="390" r="10" fill="url(#goldOrnament)" />
+          <circle cx="268" cy="378" r="9.5" fill="url(#silverOrnament)" />
+          <circle cx="316" cy="368" r="9.5" fill="url(#redOrnament)" />
+        </g>
+
+        <!-- Star topper -->
+        <g class="star-glow" filter="url(#starAura)">
+          <polygon
+            points="200,14 209,36 232,37 214,52 220,74 200,61 180,74 186,52 168,37 191,36"
+            fill="url(#goldGrad)"
+            stroke="#fff7c2"
+            stroke-width="1.2"
+          />
+        </g>
+
+        <!-- Container for dynamic color-changing lights -->
+        <g id="lights-layer" filter="url(#lightGlow)"></g>
+      </svg>
+    </div>
+
+    <div class="divider">&#10052;</div>
+
+    <p class="message">
+      Merry Christmas, my love! You're the best gift for me this Christmas. I'm so grateful to have you, and I'm wishing you and your family a good health and lots of joy.
+      <span class="highlight">Halong kamo permi!</span>
+    </p>
+  </div>
+
+  <script>
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const lightsLayer = document.getElementById('lights-layer');
+    const palette = ['#ff4d4d', '#ffd93d', '#4dff88', '#4dc3ff', '#ff9f1c', '#ff6ec7'];
+
+    // Positions carefully aligned along the tree boughs
+    const lightCoords = [
+      [196, 108], [212, 126], [176, 128],
+      [164, 166], [202, 174], [238, 162],
+      [142, 200], [182, 210], [228, 206], [260, 192],
+      [126, 242], [164, 250], [214, 248], [254, 240], [282, 232],
+      [108, 286], [148, 302], [198, 304], [248, 298], [294, 282],
+      [90, 336],  [136, 344], [184, 348], [232, 344], [278, 338], [312, 328],
+      [76, 384],  [124, 396], [174, 404], [228, 402], [282, 394], [326, 382]
+    ];
+
+    const bulbs = lightCoords.map(([cx, cy]) => {
+      const circle = document.createElementNS(svgNS, 'circle');
+      circle.setAttribute('cx', cx);
+      circle.setAttribute('cy', cy);
+      circle.setAttribute('r', '5');
+      circle.setAttribute('class', 'bulb');
+      lightsLayer.appendChild(circle);
+      return circle;
+    });
+
+    function cycleLights() {
+      bulbs.forEach((bulb) => {
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        bulb.setAttribute('fill', color);
+      });
+    }
+
+    cycleLights();
+    setInterval(cycleLights, 700);
+
+    // Snowfall
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 40; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 11 + 8) + 'px';
+      flake.style.opacity = (Math.random() * 0.65 + 0.25).toFixed(2);
+      flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      flake.style.animationDelay = (Math.random() * 6) + 's';
+      snow.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
